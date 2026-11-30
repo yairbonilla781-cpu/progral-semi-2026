@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using webapp.Models;
 
 namespace WebApp.Models
 {
@@ -15,5 +16,7 @@ namespace WebApp.Models
         public string? direccion { get; set; }
         public string? telefono { get; set; }
         public string? email { get; set; }
+
+        public ICollection<Matricula> Matriculas { get; set; }
     }
 }

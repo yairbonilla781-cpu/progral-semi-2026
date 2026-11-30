@@ -135,7 +135,7 @@
     ]
   },
   {
-    "ContainingType": "DocentesController",
+    "ContainingType": "WebApp.Controllers.DocentesController",
     "Method": "GetDocente",
     "RelativePath": "api/Docentes",
     "HttpMethod": "GET",
@@ -155,7 +155,7 @@
     ]
   },
   {
-    "ContainingType": "DocentesController",
+    "ContainingType": "WebApp.Controllers.DocentesController",
     "Method": "PostDocente",
     "RelativePath": "api/Docentes",
     "HttpMethod": "POST",
@@ -181,7 +181,7 @@
     ]
   },
   {
-    "ContainingType": "DocentesController",
+    "ContainingType": "WebApp.Controllers.DocentesController",
     "Method": "GetDocente",
     "RelativePath": "api/Docentes/{iddocente}",
     "HttpMethod": "GET",
@@ -207,7 +207,7 @@
     ]
   },
   {
-    "ContainingType": "DocentesController",
+    "ContainingType": "WebApp.Controllers.DocentesController",
     "Method": "PutDocente",
     "RelativePath": "api/Docentes/{iddocente}",
     "HttpMethod": "PUT",
@@ -228,7 +228,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "DocentesController",
+    "ContainingType": "WebApp.Controllers.DocentesController",
     "Method": "DeleteDocente",
     "RelativePath": "api/Docentes/{iddocente}",
     "HttpMethod": "DELETE",
@@ -244,7 +244,7 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "DocentesController",
+    "ContainingType": "WebApp.Controllers.DocentesController",
     "Method": "BuscarDocente",
     "RelativePath": "api/Docentes/buscar",
     "HttpMethod": "GET",
@@ -403,6 +403,115 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "MatriculasController",
+    "Method": "GetMatricula",
+    "RelativePath": "api/Matriculas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[webapp.Models.Matricula, WebApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MatriculasController",
+    "Method": "PostMatricula",
+    "RelativePath": "api/Matriculas",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "matricula",
+        "Type": "webapp.Models.Matricula",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "webapp.Models.Matricula",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MatriculasController",
+    "Method": "GetMatricula",
+    "RelativePath": "api/Matriculas/{idmatricula}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idmatricula",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "webapp.Models.Matricula",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MatriculasController",
+    "Method": "PutMatricula",
+    "RelativePath": "api/Matriculas/{idmatricula}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idmatricula",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      },
+      {
+        "Name": "matricula",
+        "Type": "webapp.Models.Matricula",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MatriculasController",
+    "Method": "DeleteMatricula",
+    "RelativePath": "api/Matriculas/{idmatricula}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idmatricula",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "WebApp.Controllers.WeatherForecastController",

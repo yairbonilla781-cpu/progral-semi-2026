@@ -3,105 +3,108 @@ using Microsoft.EntityFrameworkCore;
 using webapp.Models;
 using WebApp.Models;
 
-[Route("api/[controller]")]
-[ApiController]
-public class DocentesController : ControllerBase
+namespace WebApp.Controllers
 {
-    private readonly MyDbContext _context;
-
-    public DocentesController(MyDbContext context)
+    [Route("api/[controller]")]
+    [ApiController]
+    public class DocentesController : ControllerBase
     {
-        _context = context;
-    }
+        private readonly MyDbContext _context;
 
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<Docente>>> GetDocente()
-    {
-        return await _context.Docentes.ToListAsync();
-    }
-
-    [HttpGet("buscar")]
-    public async Task<ActionResult<IEnumerable<Docente>>> BuscarDocente(string buscar = "")
-    {
-        var query = _context.Docentes.AsQueryable();
-        if (!string.IsNullOrWhiteSpace(buscar))
+        public DocentesController(MyDbContext context)
         {
-            var filtro = buscar.Trim().ToLower();
-            query = query.Where(d =>
-                d.codigo.ToLower().Contains(filtro) ||
-                d.nombre.ToLower().Contains(filtro));
-        }
-        return await query.ToListAsync();
-    }
-
-    [HttpGet("{iddocente}")]
-    public async Task<ActionResult<Docente>> GetDocente(int iddocente)
-    {
-        var docente = await _context.Docentes.FindAsync(iddocente);
-
-        if (docente == null)
-        {
-            return NotFound();
+            _context = context;
         }
 
-        return docente;
-    }
-
-    [HttpPut("{iddocente}")]
-    public async Task<IActionResult> PutDocente(int? iddocente, Docente docente)
-    {
-        if (iddocente != docente.idDocente)
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Docente>>> GetDocente()
         {
-            return BadRequest();
+            return await _context.Docentes.ToListAsync();
         }
 
-        _context.Entry(docente).State = EntityState.Modified;
-
-        try
+        [HttpGet("buscar")]
+        public async Task<ActionResult<IEnumerable<Docente>>> BuscarDocente(string buscar = "")
         {
-            await _context.SaveChangesAsync();
+            var query = _context.Docentes.AsQueryable();
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                var filtro = buscar.Trim().ToLower();
+                query = query.Where(d =>
+                    d.codigo.ToLower().Contains(filtro) ||
+                    d.nombre.ToLower().Contains(filtro));
+            }
+            return await query.ToListAsync();
         }
-        catch (DbUpdateConcurrencyException)
+
+        [HttpGet("{iddocente}")]
+        public async Task<ActionResult<Docente>> GetDocente(int iddocente)
         {
-            if (!DocenteExists(iddocente))
+            var docente = await _context.Docentes.FindAsync(iddocente);
+
+            if (docente == null)
             {
                 return NotFound();
             }
-            else
-            {
-                throw;
-            }
+
+            return docente;
         }
 
-        return NoContent();
-    }
-
-    [HttpPost]
-    public async Task<ActionResult<Docente>> PostDocente(Docente docente)
-    {
-        _context.Docentes.Add(docente);
-        await _context.SaveChangesAsync();
-
-        return CreatedAtAction("GetDocente", new { iddocente = docente.idDocente }, docente);
-    }
-
-    [HttpDelete("{iddocente}")]
-    public async Task<IActionResult> DeleteDocente(int? iddocente)
-    {
-        var docente = await _context.Docentes.FindAsync(iddocente);
-        if (docente == null)
+        [HttpPut("{iddocente}")]
+        public async Task<IActionResult> PutDocente(int? iddocente, Docente docente)
         {
-            return NotFound();
+            if (iddocente != docente.idDocente)
+            {
+                return BadRequest();
+            }
+
+            _context.Entry(docente).State = EntityState.Modified;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!DocenteExists(iddocente))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return NoContent();
         }
 
-        _context.Docentes.Remove(docente);
-        await _context.SaveChangesAsync();
+        [HttpPost]
+        public async Task<ActionResult<Docente>> PostDocente(Docente docente)
+        {
+            _context.Docentes.Add(docente);
+            await _context.SaveChangesAsync();
 
-        return NoContent();
-    }
+            return CreatedAtAction("GetDocente", new { iddocente = docente.idDocente }, docente);
+        }
 
-    private bool DocenteExists(int? iddocente)
-    {
-        return _context.Docentes.Any(e => e.idDocente == iddocente);
+        [HttpDelete("{iddocente}")]
+        public async Task<IActionResult> DeleteDocente(int? iddocente)
+        {
+            var docente = await _context.Docentes.FindAsync(iddocente);
+            if (docente == null)
+            {
+                return NotFound();
+            }
+
+            _context.Docentes.Remove(docente);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        private bool DocenteExists(int? iddocente)
+        {
+            return _context.Docentes.Any(e => e.idDocente == iddocente);
+        }
     }
 }

@@ -183,6 +183,7 @@ C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\q9q0g
 C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\49wpfja8c0-{0}-h65crvlbsn-h65crvlbsn.gz
 C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\vpqvmu3037-{0}-n79dtehhw3-n79dtehhw3.gz
 C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\txtqod5qyu-{0}-pzxz1v4hh3-pzxz1v4hh3.gz
-C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\qfdz7oa465-{0}-abm79l187b-abm79l187b.gz
 C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\0dema04z77-{0}-4yioyjaov4-4yioyjaov4.gz
 C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\a5qy7s8hc3-{0}-946bb9lc77-946bb9lc77.gz
+C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\qfdz7oa465-{0}-6lbwmw07pm-6lbwmw07pm.gz
+C:\Users\Nestor\Desktop\Progra I\weapp\WebApp\obj\Debug\net10.0\compressed\u647xmcnlj-{0}-zmwg1059mn-zmwg1059mn.gz
