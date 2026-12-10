@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle de oferta - Empleo Local</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+            .tabla th, .tabla td {
+                padding: 8px;
+                border-bottom: 1px solid #2a3f7a;
+                text-align: left;
+                font-size: 14px;
+            }
+
+            .tabla th {
+                color: #5aa0ff;
+            }
+
+        .dato {
+            margin: 6px 0;
+            text-align: left;
+        }
+
+        select, button.guardar {
+            padding: 5px 8px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button.guardar {
+            background: #0044cc;
+            color: white;
+            cursor: pointer;
+        }
+
+        #mensaje {
+            margin-top: 10px;
+            color: #7fd18b;
+        }
+    </style>
+</head>
+<body>
+    <div style="max-width: 800px; margin: 40px auto; padding: 20px;">
+        <h1 id="titulo">Cargando...</h1>
+        <div id="datos"></div>
+
+        <h3>Postulantes</h3>
+        <table class="tabla">
+            <thead>
+                <tr><th>Candidato</th><th>Correo</th><th>Profesión</th><th>Fecha</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody id="postulantes"></tbody>
+        </table>
+
+        <p id="mensaje"></p>
+        <p><a href="MenuPrincipal.html">← Volver al menú</a></p>
+    </div>
+
+    <script>
+                const params = new URLSearchParams(location.search);
+                const id = params.get("id") || 1;
+                const estados = ["Pendiente", "En revisión", "Aceptada", "Rechazada"];
+
+                async function cargar() {
+                    const resp = await fetch("/api/avanzados/oferta/" + id);
+                    if (!resp.ok) {
+                        document.getElementById("titulo").textContent = "La oferta no existe";
+                        return;
+                    }
+                    const datos = await resp.json();
+                    const o = datos.oferta;
+
+                    document.getElementById("titulo").textContent = o.titulo;
+                    document.getElementById("datos").innerHTML = `
+                        <p class="dato"><b>Empresa:</b> ${o.empresa}</p>
+                        <p class="dato"><b>Categoría:</b> ${o.categoria}</p>
+                        <p class="dato"><b>Ciudad:</b> ${o.ciudad}</p>
+                        <p class="dato"><b>Salario:</b> ${o.salario ?? "No indicado"}</p>
+                        <p class="dato"><b>Jornada:</b> ${o.jornada} | <b>Estado:</b> ${o.estado}</p>
+                        <p class="dato">${o.descripcion}</p>`;
+
+                    const cuerpo = document.getElementById("postulantes");
+                    cuerpo.innerHTML = "";
+                    datos.postulantes.forEach(p => {
+                        const opciones = estados.map(e =>
+                            `<option ${e === p.estado ? "selected" : ""}>${e}</option>`).join("");
+                        cuerpo.innerHTML += `
+                            <tr>
+                                <td>${p.candidato}</td>
+                                <td>${p.correo}</td>
+                                <td>${p.profesion}</td>
+                                <td>${p.fecha}</td>
+                                <td><select id="est${p.idPostulacion}">${opciones}</select></td>
+                                <td><button class="guardar" onclick="guardar(${p.idPostulacion})">Guardar</button></td>
+                            </tr>`;
+                    });
+                }
+
+                async function guardar(idPost) {
+                    const estado = document.getElementById("est" + idPost).value;
+                    const resp = await fetch("/api/avanzados/postulacion/" + idPost, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ estado })
+                    });
+                    document.getElementById("mensaje").textContent =
+                        resp.ok ? "Estado actualizado." : "No se pudo actualizar.";
+                }
+
+                cargar();
+    </script>
+</body>
+</html>

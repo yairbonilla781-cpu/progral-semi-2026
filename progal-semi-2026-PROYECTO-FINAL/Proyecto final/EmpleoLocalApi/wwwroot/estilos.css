@@ -1,0 +1,372 @@
+﻿
+body {
+    margin: 0;
+    background: #0a1128;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #e2e8f0;
+}
+
+
+.ventana {
+    max-width: 800px;
+
+    body {
+        margin: 0;
+        background: #0a1128;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        color: #e2e8f0;
+    }
+
+
+    .ventana {
+        max-width: 800px;
+        min-height: 480px;
+        margin: 40px auto;
+        background: #121e3f;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        border: 1px solid #1e3a8a;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+
+    h1 {
+        font-size: 32px;
+        font-weight: 800;
+        color: #60a5fa;
+        margin: 0 0 10px;
+        letter-spacing: -0.5px;
+    }
+
+    h2 {
+        font-size: 18px;
+        font-weight: 500;
+        color: #94a3b8;
+        margin: 0 0 40px;
+    }
+
+
+    input, select, textarea {
+        display: block;
+        width: 70%;
+        min-height: 45px;
+        margin: 0 auto 20px;
+        border: 2px solid #1e3a8a;
+        border-radius: 8px;
+        background: #060b19;
+        color: #ffffff;
+        font-size: 16px;
+        padding: 10px 15px;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+    label {
+        display: block;
+        width: 70%;
+        margin: 0 auto 5px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 600;
+        color: #cbd5e1;
+    }
+
+    button {
+        width: auto;
+        min-width: 220px;
+        min-height: 45px;
+        background: #0044cc;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0 24px;
+        margin: 10px auto;
+        display: inline-block;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 10px rgba(0, 68, 204, 0.4);
+    }
+
+        button:hover {
+            background: #0055ff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 85, 255, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+
+    .btnInicio, #btnVolverResultados, #btnCancelarSolicitud, #btnLimpiarHistorial {
+        background: #1e293b;
+        color: #94a3b8;
+        box-shadow: none;
+        border: 1px solid #334155;
+    }
+
+        .btnInicio:hover, #btnVolverResultados:hover, #btnCancelarSolicitud:hover, #btnLimpiarHistorial:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+
+    .oferta, .solicitud-guardada {
+        background: #e2e8f0;
+        border: 1px solid #1e3a8a;
+        border-left: 6px solid #3b82f6;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 15px auto;
+        max-width: 90%;
+        text-align: left;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+        .oferta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        .oferta h3, .solicitud-guardada h3 {
+            margin: 0 0 10px;
+            color: #0f172a;
+            font-size: 20px;
+        }
+
+        .oferta p, .solicitud-guardada p {
+            color: #000000;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 30px;
+        font-size: 16px;
+    }
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    .pantalla[hidden] {
+        display: none !important;
+    }
+
+    .mensaje-exito {
+        color: #34d399;
+        font-size: 28px;
+        font-weight: 800;
+        margin: 40px 0 20px;
+    }
+
+    .departamento-titulo {
+        margin-top: 30px;
+        border-bottom: 2px solid #1e3a8a;
+        padding-bottom: 8px;
+        color: #60a5fa;
+        text-align: left;
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .acciones, .departamentos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+    }
+
+        .acciones button, .departamentos button {
+            width: 65%;
+        }
+
+        .acciones hr {
+            width: 65%;
+            border: 1px solid #334155;
+        }
+
+    .btn-aplicar {
+        margin-top: 8px;
+    }
+
+    min-height: 480px;
+    margin: 40px auto;
+    background: #121e3f;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid #1e3a8a;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #60a5fa;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #94a3b8;
+    margin: 0 0 40px;
+}
+
+
+input, select, textarea {
+    display: block;
+    width: 70%;
+    min-height: 45px;
+    margin: 0 auto 20px;
+    border: 2px solid #1e3a8a;
+    border-radius: 8px;
+    background: #060b19;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #3b82f6;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+label {
+    display: block;
+    width: 70%;
+    margin: 0 auto 5px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+button {
+    width: auto;
+    min-width: 220px;
+    min-height: 45px;
+    background: #0044cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 24px;
+    margin: 10px auto;
+    display: inline-block;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 68, 204, 0.4);
+}
+
+    button:hover {
+        background: #0055ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 85, 255, 0.5);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+
+.btnInicio, #btnVolverResultados, #btnCancelarSolicitud, #btnLimpiarHistorial {
+    background: #1e293b;
+    color: #94a3b8;
+    box-shadow: none;
+    border: 1px solid #334155;
+}
+
+    .btnInicio:hover, #btnVolverResultados:hover, #btnCancelarSolicitud:hover, #btnLimpiarHistorial:hover {
+        background: #334155;
+        color: #ffffff;
+    }
+
+
+.oferta, .solicitud-guardada {
+    background: #e2e8f0; 
+    border: 1px solid #1e3a8a;
+    border-left: 6px solid #3b82f6;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 90%;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+    .oferta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    .oferta h3, .solicitud-guardada h3 {
+        margin: 0 0 10px;
+        color: #0f172a; 
+        font-size: 20px;
+    }
+
+    .oferta p, .solicitud-guardada p {
+        color: #000000; 
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+    font-size: 16px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.pantalla[hidden] {
+    display: none !important;
+}
+
+.mensaje-exito {
+    color: #34d399;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 40px 0 20px;
+}
+
+.departamento-titulo {
+    margin-top: 30px;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 8px;
+    color: #60a5fa;
+    text-align: left;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+                    

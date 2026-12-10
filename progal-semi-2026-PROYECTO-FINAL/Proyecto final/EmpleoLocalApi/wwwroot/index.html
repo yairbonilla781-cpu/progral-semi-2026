@@ -1,0 +1,468 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empleo Local</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 14px
+        }
+
+            .tabla th, .tabla td {
+                padding: 6px;
+                border-bottom: 1px solid #2a3f7a;
+                text-align: left
+            }
+
+            .tabla th {
+                color: #5aa0ff
+            }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        .dato {
+            margin: 4px 0;
+            text-align: left
+        }
+    </style>
+</head>
+<body>
+    <div class="ventana">
+
+        <section id="pantalla0" class="pantalla">
+            <h1>EMPLEO LOCAL</h1>
+            <h2>Bienvenido</h2>
+            <button id="btnIniciar">Iniciar</button>
+        </section>
+
+        <section id="pantalla1" class="pantalla" hidden>
+            <h1>EMPLEO LOCAL</h1>
+            <h2>Encuentra el trabajo que necesitas</h2>
+            <div class="acciones">
+                <button id="btnBuscarEspecifico">Buscar un empleo específico</button>
+                <button id="btnGeneral">Ver empleos disponibles en general</button>
+                <button onclick="abrirAv('oferta')">Detalle de una oferta</button>
+                <button onclick="abrirAv('candidato')">Perfil de un candidato</button>
+                <button onclick="abrirAv('empresa')">Panel de una empresa</button>
+                <hr style="width:65%;border:1px solid #ccc;margin:10px 0;">
+                <button id="btnMisSolicitudes">Ver mis solicitudes enviadas</button>
+            </div>
+        </section>
+
+        <section id="pantalla2" class="pantalla" hidden>
+            <h1>BUSCAR EMPLEO</h1>
+            <h2>Escribe el puesto y selecciona el departamento</h2>
+            <input type="text" id="txtBuscar" placeholder="Ejemplo: Mecánico">
+            <select id="departamentoBusqueda"><option value="">Selecciona un departamento</option></select>
+            <button id="btnEjecutarBusqueda">Buscar</button>
+            <br><br><button class="btnInicio">Regresar</button>
+        </section>
+
+        <section id="pantalla3" class="pantalla" hidden>
+            <h1>EMPLEOS DISPONIBLES</h1>
+            <h2>Selecciona un departamento</h2>
+            <div id="listaDepartamentos" class="departamentos"></div>
+            <br><button id="btnTodos">Ver todos los departamentos</button>
+            <br><br><button class="btnInicio">Regresar</button>
+        </section>
+
+        <section id="pantalla4" class="pantalla" hidden>
+            <h1 id="tituloResultados">OFERTAS DE EMPLEO</h1>
+            <div id="resultados"></div>
+            <br><button id="btnVolverResultados">Regresar</button>
+            <br><br><button class="btnInicio">Inicio</button>
+        </section>
+
+        <section id="pantalla5" class="pantalla" hidden>
+            <h1>SOLICITUD DE EMPLEO</h1>
+            <h2 id="subtituloPuesto">Aplicando a: Puesto</h2>
+            <form id="formSolicitud">
+                <label for="appNombre">Nombre completo *</label>
+                <input type="text" id="appNombre" placeholder="Ej: Juan Carlos Pérez" required>
+                <label for="appDui">Número de DUI *</label>
+                <input type="text" id="appDui" placeholder="00000000-0" maxlength="10" required>
+                <label for="appEdad">Edad *</label>
+                <input type="number" id="appEdad" min="18" max="80" placeholder="Ej: 25" required>
+                <label for="appResidencia">Dirección / Municipio de residencia *</label>
+                <input type="text" id="appResidencia" placeholder="Ej: Col. Escalón, San Salvador" required>
+                <label for="appEstudios">Nivel de estudios alcanzado *</label>
+                <select id="appEstudios" required>
+                    <option value="">Selecciona tu nivel académico</option>
+                    <option value="Educación Básica">Educación Básica (9° grado)</option>
+                    <option value="Bachillerato General">Bachillerato General</option>
+                    <option value="Bachillerato Técnico">Bachillerato Técnico Vocacional</option>
+                    <option value="Técnico Superior">Técnico Superior / Universitario en curso</option>
+                    <option value="Universitario Graduado">Universitario Graduado</option>
+                    <option value="Otro / Cursos">Otro / Cursos especializados</option>
+                </select>
+                <label for="appCelular">Número de celular *</label>
+                <input type="tel" id="appCelular" placeholder="Ej: 7000-0000" maxlength="9" required>
+                <label for="appCorreo">Correo electrónico *</label>
+                <input type="email" id="appCorreo" placeholder="ejemplo@correo.com" required>
+                <label for="appDisponibilidad">Disponibilidad de horario *</label>
+                <select id="appDisponibilidad" required>
+                    <option value="">Selecciona disponibilidad</option>
+                    <option value="Tiempo completo">Tiempo completo</option>
+                    <option value="Medio tiempo">Medio tiempo</option>
+                    <option value="Turnos rotativos / Fines de semana">Turnos rotativos / Fines de semana</option>
+                    <option value="Inmediata">Incorporación inmediata</option>
+                </select>
+                <label for="appExperiencia">Experiencia previa en el área (Opcional)</label>
+                <textarea id="appExperiencia" rows="3" placeholder="Resume brevemente si has trabajado antes en algo similar..."></textarea>
+                <label for="appCv">Adjuntar Currículum en PDF (Opcional)</label>
+                <input type="file" id="appCv" accept=".pdf">
+                <br><button type="submit" id="btnEnviarSolicitud">Enviar solicitud</button>
+            </form>
+            <br><button id="btnCancelarSolicitud">Volver a las ofertas</button>
+            <br><br><button class="btnInicio">Inicio</button>
+        </section>
+
+        <section id="pantalla6" class="pantalla" hidden>
+            <div class="mensaje-exito">¡SOLICITUD ENVIADA!</div>
+            <h2>NOS CONTACTAREMOS CONTIGO MUY PRONTO</h2>
+            <p>Tu información ha sido registrada exitosamente.</p>
+            <br><br><button id="btnIrHistorialExito">Ver mis solicitudes</button>
+            <br><br><button class="btnInicio">Volver al Inicio</button>
+        </section>
+
+        <section id="pantalla7" class="pantalla" hidden>
+            <h1>MIS SOLICITUDES</h1>
+            <h2>Historial de empleos a los que has aplicado</h2>
+            <div id="listaHistorial"></div>
+            <br><button id="btnLimpiarHistorial">Limpiar historial local</button>
+            <br><br><button class="btnInicio">Inicio</button>
+        </section>
+
+        <!-- Pantalla para los 3 formularios avanzados -->
+        <section id="pantalla8" class="pantalla" hidden>
+            <h1 id="avTitulo"></h1>
+            <h2 id="avSub"></h2>
+            <select id="avLista"><option value="">Selecciona</option></select>
+            <div id="avResultado"></div>
+            <p id="avMensaje" style="color:#7fd18b;"></p>
+            <br><button class="btnInicio">Inicio</button>
+        </section>
+
+    </div>
+
+    <script>
+const nombresDepartamentos = ["Ahuachapán","Santa Ana","Sonsonate","Chalatenango","La Libertad","San Salvador","Cuscatlán","La Paz","Cabañas","San Vicente","Usulután","San Miguel","Morazán","La Unión"];
+let empleoSeleccionado = null;
+
+function mostrarPantalla(n) {
+                  for (let i = 0; i <= 8; i++) {
+                    const el = document.getElementById("pantalla" + i);
+                    if (el) el.hidden = (i !== n);
+                  }
+                  window.scrollTo(0, 0);
+}
+
+function escapar(valor) {
+                  const caja = document.createElement("div");
+                  caja.textContent = (valor === null || valor === undefined) ? "" : valor;
+                  return caja.innerHTML;
+}
+
+document.getElementById("btnIniciar").addEventListener("click", function () { mostrarPantalla(1); });
+document.querySelectorAll(".btnInicio").forEach(function (b) {
+                  b.addEventListener("click", function () { mostrarPantalla(1); });
+});
+
+const selectDepartamento = document.getElementById("departamentoBusqueda");
+const listaDepartamentos = document.getElementById("listaDepartamentos");
+nombresDepartamentos.forEach(function (d) {
+                  const op = document.createElement("option");
+                  op.value = d; op.textContent = d;
+                  selectDepartamento.appendChild(op);
+
+                  const b = document.createElement("button");
+                  b.textContent = d;
+                  b.addEventListener("click", function () { consultarEmpleos("", d, 3); });
+                  listaDepartamentos.appendChild(b);
+});
+
+document.getElementById("btnBuscarEspecifico").addEventListener("click", function () { mostrarPantalla(2); });
+document.getElementById("btnGeneral").addEventListener("click", function () { mostrarPantalla(3); });
+document.getElementById("btnTodos").addEventListener("click", function () { consultarEmpleos("", "", 3); });
+
+document.getElementById("btnEjecutarBusqueda").addEventListener("click", function () {
+                  const texto = document.getElementById("txtBuscar").value.trim();
+                  const dep = selectDepartamento.value;
+                  if (texto === "") { alert("Escribe el empleo que estás buscando."); return; }
+                  if (dep === "") { alert("Selecciona un departamento."); return; }
+                  consultarEmpleos(texto, dep, 2);
+});
+
+async function consultarEmpleos(texto, departamento, pantallaRegreso) {
+                  mostrarPantalla(4);
+                  const resultados = document.getElementById("resultados");
+                  const titulo = document.getElementById("tituloResultados");
+                  document.getElementById("btnVolverResultados").onclick = function () { mostrarPantalla(pantallaRegreso); };
+
+                  if (texto !== "") titulo.textContent = "RESULTADOS DE: " + texto;
+                  else if (departamento !== "") titulo.textContent = "EMPLEOS EN " + departamento.toUpperCase();
+                  else titulo.textContent = "EMPLEOS DISPONIBLES EN TODOS LOS DEPARTAMENTOS";
+
+                  resultados.innerHTML = "<p>Buscando empleos...</p>";
+                  try {
+                    const p = new URLSearchParams();
+                    if (texto !== "") p.set("texto", texto);
+                    if (departamento !== "") p.set("departamento", departamento);
+                    const resp = await fetch("/api/empleos?" + p.toString());
+                    if (!resp.ok) throw new Error("Error");
+                    const empleos = await resp.json();
+                    resultados.innerHTML = "";
+                    if (empleos.length === 0) { resultados.innerHTML = "<p>No se encontraron ofertas de empleo.</p>"; return; }
+
+                    empleos.forEach(function (e) {
+                      const t = document.createElement("div");
+                      t.className = "oferta";
+                      const h = document.createElement("h3"); h.textContent = e.titulo;
+                      const l = document.createElement("p"); l.textContent = "Lugar: " + e.lugar;
+                      const d = document.createElement("p"); d.textContent = "Departamento: " + e.departamento;
+                      const b = document.createElement("button");
+                      b.textContent = "Aplicar"; b.className = "btn-aplicar";
+                      b.addEventListener("click", function () { abrirFormularioSolicitud(e); });
+                      t.appendChild(h); t.appendChild(l); t.appendChild(d); t.appendChild(b);
+                      resultados.appendChild(t);
+                    });
+                  } catch (err) {
+                    resultados.innerHTML = "<p>No se pudieron cargar los empleos. Verifica que el servidor esté funcionando.</p>";
+                  }
+}
+
+function abrirFormularioSolicitud(empleo) {
+                  empleoSeleccionado = empleo;
+                  document.getElementById("subtituloPuesto").textContent = "Aplicando a: " + empleo.titulo + " (" + empleo.lugar + ")";
+                  mostrarPantalla(5);
+}
+
+document.getElementById("appDui").addEventListener("input", function (e) {
+                  let v = e.target.value.replace(/\D/g, "");
+                  if (v.length > 8) v = v.slice(0, 8) + "-" + v.slice(8, 9);
+                  e.target.value = v;
+});
+document.getElementById("appCelular").addEventListener("input", function (e) {
+                  let v = e.target.value.replace(/\D/g, "");
+                  if (v.length > 4) v = v.slice(0, 4) + "-" + v.slice(4, 8);
+                  e.target.value = v;
+});
+
+document.getElementById("formSolicitud").addEventListener("submit", function (e) {
+                  e.preventDefault();
+                  if (document.getElementById("appDui").value.length < 10) {
+                    alert("Por favor ingresa un número de DUI válido (8 dígitos y el guion).");
+                    return;
+                  }
+                  const historial = JSON.parse(localStorage.getItem("misSolicitudes")) || [];
+                  historial.push({
+                    puesto: empleoSeleccionado ? empleoSeleccionado.titulo : "General",
+                    departamento: empleoSeleccionado ? empleoSeleccionado.departamento : "No especificado",
+                    fecha: new Date().toLocaleDateString(),
+                    estado: "Enviada"
+                  });
+                  localStorage.setItem("misSolicitudes", JSON.stringify(historial));
+                  document.getElementById("formSolicitud").reset();
+                  mostrarPantalla(6);
+});
+
+function cargarHistorial() {
+                  const cont = document.getElementById("listaHistorial");
+                  const historial = JSON.parse(localStorage.getItem("misSolicitudes")) || [];
+                  cont.innerHTML = "";
+                  if (historial.length === 0) { cont.innerHTML = "<p>Aún no has enviado ninguna solicitud.</p>"; return; }
+                  historial.reverse().forEach(function (s) {
+                    const t = document.createElement("div");
+                    t.className = "solicitud-guardada";
+                    t.innerHTML = "<h3>" + escapar(s.puesto) + "</h3>" +
+                      "<p><strong>Departamento:</strong> " + escapar(s.departamento) + "</p>" +
+                      "<p><strong>Fecha:</strong> " + escapar(s.fecha) + "</p>" +
+                      '<p><strong>Estado:</strong> <span style="color:#2e7d32;font-weight:bold;">✔ ' + escapar(s.estado) + "</span></p>";
+                    cont.appendChild(t);
+                  });
+}
+
+document.getElementById("btnMisSolicitudes").addEventListener("click", function () { cargarHistorial(); mostrarPantalla(7); });
+document.getElementById("btnIrHistorialExito").addEventListener("click", function () { cargarHistorial(); mostrarPantalla(7); });
+document.getElementById("btnLimpiarHistorial").addEventListener("click", function () {
+                  if (confirm("¿Estás seguro de que quieres borrar tu historial de solicitudes local?")) {
+                    localStorage.removeItem("misSolicitudes");
+                    cargarHistorial();
+                  }
+});
+document.getElementById("btnCancelarSolicitud").addEventListener("click", function () { mostrarPantalla(4); });
+
+/* ================= FORMULARIOS AVANZADOS ================= */
+const estadosPost = ["Pendiente", "En revisión", "Aceptada", "Rechazada"];
+
+const AV = {
+                  oferta:    { titulo: "DETALLE DE OFERTA",   sub: "Oferta, empresa, categoría, ciudad y postulantes", pide: "Selecciona una oferta",    lista: "ofertas-lista" },
+                  candidato: { titulo: "PERFIL DE CANDIDATO", sub: "Candidato, ciudad y sus postulaciones",            pide: "Selecciona un candidato",  lista: "candidatos-lista" },
+                  empresa:   { titulo: "PANEL DE EMPRESA",    sub: "Empresa, ofertas, postulantes y sus postulaciones", pide: "Selecciona una empresa",   lista: "empresas-lista" }
+};
+let avTipo = "oferta";
+
+function dato(etiqueta, valor) {
+                  return '<p class="dato"><strong>' + etiqueta + ":</strong> " + escapar(valor) + "</p>";
+}
+function dinero(v) { return (v === null || v === undefined) ? "No indicado" : "$" + v; }
+
+function tabla(columnas, filas) {
+                  if (filas.length === 0) return "<p>Sin registros.</p>";
+                  let h = '<div class="scroll"><table class="tabla"><thead><tr>';
+                  columnas.forEach(function (c) { h += "<th>" + c[0] + "</th>"; });
+                  h += "</tr></thead><tbody>";
+                  filas.forEach(function (f) {
+                    h += "<tr>";
+                    columnas.forEach(function (c) {
+                      h += "<td>" + (c[2] ? c[2](f) : escapar(f[c[1]])) + "</td>";
+                    });
+                    h += "</tr>";
+                  });
+                  return h + "</tbody></table></div>";
+}
+
+async function abrirAv(tipo) {
+                  avTipo = tipo;
+                  const c = AV[tipo];
+                  document.getElementById("avTitulo").textContent = c.titulo;
+                  document.getElementById("avSub").textContent = c.sub;
+                  document.getElementById("avResultado").innerHTML = "";
+                  document.getElementById("avMensaje").textContent = "";
+                  const sel = document.getElementById("avLista");
+                  sel.innerHTML = '<option value="">' + c.pide + "</option>";
+                  mostrarPantalla(8);
+
+                  try {
+                    const resp = await fetch("/api/avanzados/" + c.lista);
+                    if (!resp.ok) throw new Error("Error");
+                    const items = await resp.json();
+                    if (items.length === 0) {
+                      document.getElementById("avResultado").innerHTML = "<p>No hay registros en la base de datos.</p>";
+                    }
+                    items.forEach(function (i) {
+                      const op = document.createElement("option");
+                      op.value = i.id; op.textContent = i.nombre;
+                      sel.appendChild(op);
+                    });
+                  } catch (e) {
+                    document.getElementById("avResultado").innerHTML = "<p>No se pudo conectar con el servidor.</p>";
+                  }
+}
+
+document.getElementById("avLista").addEventListener("change", function () {
+                  cargarAv(this.value);
+});
+
+async function cargarAv(id) {
+                  const cont = document.getElementById("avResultado");
+                  document.getElementById("avMensaje").textContent = "";
+                  if (id === "") { cont.innerHTML = ""; return; }
+                  cont.innerHTML = "<p>Cargando...</p>";
+
+                  try {
+                    const resp = await fetch("/api/avanzados/" + avTipo + "/" + id);
+                    if (!resp.ok) { cont.innerHTML = "<p>No se encontró el registro.</p>"; return; }
+                    const d = await resp.json();
+                    const p = d.principal;
+                    let html = "";
+
+                    if (avTipo === "oferta") {
+                      html = '<div class="oferta">' +
+                        dato("Empresa", p.empresa) + dato("Categoría", p.categoria) + dato("Ciudad", p.ciudad) +
+                        dato("Salario", dinero(p.salario)) + dato("Jornada", p.jornada) + dato("Estado", p.estado) +
+                        dato("Descripción", p.descripcion) + "</div><h3>Postulantes</h3>" +
+                        tabla([
+                          ["Candidato", "nombre"], ["Correo", "correo"], ["Profesión", "profesion"], ["Fecha", "fecha"],
+                          ["Estado", "", function (f) {
+                            const ops = estadosPost.map(function (e) {
+                              return "<option" + (e === f.estado ? " selected" : "") + ">" + e + "</option>";
+                            }).join("");
+                            return '<select id="est' + f.id + '">' + ops + "</select> " +
+                                   '<button onclick="guardarEstado(' + f.id + ')">Guardar</button>';
+                          }]
+                        ], d.detalle);
+                    }
+
+                    if (avTipo === "candidato") {
+                      html = '<div class="oferta">' +
+                        dato("Nombre", p.nombre) + dato("Cédula", p.cedula) + dato("Teléfono", p.telefono) +
+                        dato("Correo", p.correo) + dato("Profesión", p.profesion) + dato("Ciudad", p.ciudad) +
+                        dato("Registrado", p.registro) + "</div><h3>Sus postulaciones</h3>" +
+                        tabla([
+                          ["Oferta", "titulo"], ["Empresa", "empresa"],
+                          ["Salario", "", function (f) { return escapar(dinero(f.salario)); }],
+                          ["Fecha", "fecha"], ["Estado", "estado"]
+                        ], d.detalle);
+                    }
+
+                    if (avTipo === "empresa") {
+                      // NIVEL 1: empresa
+                      html = '<div class="oferta">' +
+                        dato("Empresa", p.nombre) + dato("RUC", p.ruc) + dato("Teléfono", p.telefono) +
+                        dato("Correo", p.correo) + dato("Dirección", p.direccion) + dato("Ciudad", p.ciudad) +
+                        "</div><h3>Ofertas y sus postulantes</h3>";
+
+                      if (d.detalle.length === 0) html += "<p>Esta empresa no tiene ofertas.</p>";
+
+                      // NIVEL 2: cada oferta
+                      d.detalle.forEach(function (o) {
+                        const postulantes = d.subdetalle.filter(function (s) { return s.oferta === o.id; });
+
+                        html += '<div class="oferta">' +
+                          "<h3>" + escapar(o.titulo) + "</h3>" +
+                          dato("Categoría", o.categoria) +
+                          dato("Salario", dinero(o.salario)) +
+                          dato("Estado", o.estado) +
+                          "<h4>Postulantes (" + postulantes.length + ")</h4>";
+
+                        // NIVEL 3: postulantes de la oferta
+                        if (postulantes.length === 0) html += "<p>Sin postulantes.</p>";
+
+                        postulantes.forEach(function (c) {
+                          const otras = d.nivel4.filter(function (x) { return x.candidato === c.candidato; });
+
+                          html += '<div class="solicitud-guardada">' +
+                            "<h3>" + escapar(c.nombre) + "</h3>" +
+                            dato("Correo", c.correo) +
+                            dato("Profesión", c.profesion) +
+                            dato("Fecha", c.fecha) +
+                            dato("Estado", c.estado) +
+                            "<h4>Todas sus postulaciones</h4>" +
+                            // NIVEL 4: todas las postulaciones del candidato
+                            tabla([
+                              ["Oferta", "titulo"], ["Empresa", "empresa"],
+                              ["Fecha", "fecha"], ["Estado", "estado"]
+                            ], otras) +
+                            "</div>";
+                        });
+
+                        html += "</div>";
+                      });
+                    }
+
+                    cont.innerHTML = html;
+                  } catch (e) {
+                    cont.innerHTML = "<p>No se pudo conectar con el servidor.</p>";
+                  }
+}
+
+async function guardarEstado(idPost) {
+                  const estado = document.getElementById("est" + idPost).value;
+                  const resp = await fetch("/api/avanzados/postulacion/" + idPost, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ estado: estado })
+                  });
+                  document.getElementById("avMensaje").textContent = resp.ok ? "Estado actualizado." : "No se pudo actualizar.";
+}
+    </script>
+</body>
+</html>

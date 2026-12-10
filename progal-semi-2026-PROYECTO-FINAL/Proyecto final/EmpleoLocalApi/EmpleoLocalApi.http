@@ -1,0 +1,10 @@
+@EmpleoLocalApi_HostAddress = http://localhost:5070
+
+GET {{EmpleoLocalApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+GET {{EmpleoLocalApi_HostAddress}}/api/avanzados/oferta/1
+Accept: application/json
+
+###
